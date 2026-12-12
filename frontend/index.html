@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeLine – Offline Emergency & First-Aid Assistant</title>
+<style>
+:root{--bg:#0b0d1a;--panel:#151a30;--panel2:#1c2340;--text:#eef0ff;--muted:#9aa3c7;--line:#ffffff14;--red:#ff3b5c;--red2:#ff6a3d;--green:#2ee59d;--amber:#ffb84f;--blue:#4f8cff;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(circle at 15% 0%,#3a1030 0,var(--bg) 45%) fixed;color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.hero{padding:34px 5% 20px;max-width:1100px;margin:auto;position:relative}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 0 0 0 #ff3b5c88;animation:beat 1.1s infinite}
+@keyframes beat{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #ff3b5c66}15%{transform:scale(1.12)}30%{transform:scale(1)}50%{box-shadow:0 0 0 16px #ff3b5c00}}
+h1{font-size:2rem}.sub{color:var(--muted)}
+.ecg{width:100%;height:60px;margin-top:10px}
+.ecg path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;animation:ecg 3s linear infinite;filter:drop-shadow(0 0 6px var(--red))}
+@keyframes ecg{from{stroke-dashoffset:900}to{stroke-dashoffset:-900}}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+nav a{padding:8px 14px;border:1px solid var(--line);border-radius:30px;font-size:.9rem;color:var(--muted);transition:.2s}
+nav a:hover{background:var(--panel2);color:var(--text)}
+main{max-width:1100px;margin:auto;padding:0 5% 40px;display:flex;flex-direction:column;gap:22px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;scroll-margin-top:12px}
+h2{font-size:1.2rem;margin-bottom:4px}.lead{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{display:block;text-align:center;padding:18px 10px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);transition:.2s}
+.num:hover{transform:translateY(-3px)}
+.num b{display:block;font-size:2rem}.num small{color:var(--muted)}
+.num.main{background:linear-gradient(135deg,var(--red),var(--red2));grid-column:span 2}
+.num.main small{color:#fff}.num.main b{font-size:2.6rem}
+input,select,textarea{width:100%;padding:11px 13px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--blue)}
+textarea{resize:vertical;min-height:84px}
+button{cursor:pointer;border:none;border-radius:10px;font-weight:600;font-size:.95rem;padding:12px 16px;font-family:inherit;color:#fff;transition:.2s}
+button:hover{filter:brightness(1.15)}
+.red{background:linear-gradient(135deg,var(--red),var(--red2))}.green{background:#18b57a}.blue{background:var(--blue)}.gray{background:var(--panel2);border:1px solid var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.med{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+label.chk{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem;margin-top:10px}
+label.chk input{width:auto}
+.guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.g{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.2s;text-align:left;color:var(--text);font-weight:400}
+.g:hover{transform:translateY(-4px);border-color:var(--red)}
+.g .i{font-size:2rem}.g b{display:block;margin:6px 0 2px}.g small{color:var(--muted)}
+.tag{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:20px;margin-top:6px;font-weight:700}
+.t-Critical{background:#ff3b5c33;color:#ff7a92}.t-Urgent{background:#ffb84f33;color:var(--amber)}.t-Common{background:#4f8cff33;color:#8fb3ff}
+.cpr{display:flex;gap:26px;align-items:center;flex-wrap:wrap;justify-content:center}
+.heart{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:70px;background:radial-gradient(circle,#ff3b5c55,#ff3b5c11);border:2px solid #ff3b5c66}
+.heart.p{animation:pump .25s ease-out}
+@keyframes pump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.cnt{font-size:2.6rem;font-weight:800}.cpr small{color:var(--muted)}
+.ctl{min-width:240px;flex:1}
+input[type=range]{padding:0;accent-color:var(--red)}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.kit label{display:flex;gap:8px;align-items:center;background:var(--panel2);padding:10px 12px;border-radius:10px;cursor:pointer;font-size:.92rem}
+.kit input{width:auto}.kit input:checked+span{color:var(--green);text-decoration:line-through}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:24px;animation:up .3s}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet h3{font-size:1.4rem;margin-bottom:4px}
+.sheet ol{margin:14px 0 14px 20px;display:grid;gap:10px}
+.sheet .dont{background:#ff3b5c18;border:1px solid #ff3b5c44;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.sheet .dont h4{color:#ff7a92;margin-bottom:6px}.sheet .dont li{margin-left:18px;font-size:.92rem}
+.warn{background:#ffb84f18;border:1px solid #ffb84f55;border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--amber)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 5% 30px;max-width:800px;margin:auto}
+@media(max-width:560px){.num.main{grid-column:span 2}.contact,.med{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><div class="logo">✚</div><div><h1>LifeLine</h1><p class="sub">Offline emergency &amp; first-aid assistant for India</p></div></div>
+  <svg class="ecg" viewBox="0 0 900 60" preserveAspectRatio="none"><path d="M0 30 H150 L170 30 L185 8 L205 52 L222 18 L235 30 H420 L440 30 L455 8 L475 52 L492 18 L505 30 H690 L710 30 L725 8 L745 52 L762 18 L775 30 H900"/></svg>
+  <nav><a href="#call">📞 Call</a><a href="#sos">🚨 SOS</a><a href="#guides">🩹 First Aid</a><a href="#cpr">❤️ CPR Beat</a><a href="#medid">🪪 Medical ID</a><a href="#kit">🧰 Kit</a></nav>
+</header>
+
+<main>
+<section id="call">
+  <h2>📞 Emergency Numbers (India)</h2><p class="lead">Tap to call. Call 112 first if you are unsure.</p>
+  <div class="nums">
+    <a class="num main" href="tel:112"><b>112</b><small>National Emergency</small></a>
+    <a class="num" href="tel:108"><b>108</b><small>Ambulance</small></a>
+    <a class="num" href="tel:100"><b>100</b><small>Police</small></a>
+    <a class="num" href="tel:101"><b>101</b><small>Fire</small></a>
+    <a class="num" href="tel:1091"><b>1091</b><small>Women Helpline</small></a>
+  </div>
+</section>
+
+<section id="sos">
+  <h2>🚨 One-Tap SOS</h2><p class="lead">Finds your location and prepares a help message you can send in seconds.</p>
+  <div class="grid2">
+    <div>
+      <button class="red" id="sosBtn" style="width:100%;font-size:1.1rem;padding:16px">📍 Get my location &amp; prepare SOS</button>
+      <textarea id="sosMsg" style="margin-top:12px" placeholder="Your SOS message will appear here…"></textarea>
+      <label class="chk"><input type="checkbox" id="incMed"> Include my Medical ID in the message</label>
+      <div class="btns"><button class="green" id="waBtn">WhatsApp</button><button class="blue" id="smsBtn">SMS</button><button class="gray" id="copyBtn">Copy</button></div>
+      <p class="lead" id="sosNote" style="margin:10px 0 0"></p>
+    </div>
+    <div>
+      <h2 style="font-size:1rem">👥 My Emergency Contacts</h2>
+      <p class="lead">Saved only on this device.</p>
+      <div id="contacts"></div>
+      <div class="btns" id="contactBtns"></div>
+    </div>
+  </div>
+</section>
+
+<section id="guides">
+  <h2>🩹 First-Aid Guides</h2><p class="lead">Step-by-step help that works with no internet.</p>
+  <input type="search" id="gSearch" placeholder="🔍 Search: burn, snake, choking…">
+  <div class="guides" id="guideList"></div>
+</section>
+
+<section id="cpr">
+  <h2>❤️ CPR Rhythm Trainer</h2><p class="lead">Push hard and fast in the centre of the chest in time with the beat (100–120 per minute).</p>
+  <div class="cpr">
+    <div style="text-align:center"><div class="heart" id="heart">❤️</div></div>
+    <div class="ctl">
+      <div class="cnt"><span id="cnt">0</span><small> / 30 compressions</small></div>
+      <small id="cycle">Cycles completed: 0</small>
+      <p style="margin:14px 0 4px">Speed: <b id="bpmv">110</b> per minute</p>
+      <input type="range" id="bpm" min="100" max="120" value="110">
+      <label class="chk"><input type="checkbox" id="snd" checked> Beep sound</label>
+      <div class="btns"><button class="red" id="cprBtn">▶ Start</button><button class="gray" id="cprReset">Reset</button></div>
+      <p class="lead" style="margin:12px 0 0">Untrained? Do hands-only CPR: keep pushing without stopping. If trained, give 2 rescue breaths after every 30.</p>
+    </div>
+  </div>
+</section>
+
+<section id="medid">
+  <h2>🪪 My Medical ID</h2><p class="lead">Helps responders treat you correctly. Stored only in this browser.</p>
+  <div class="med"><input id="mName" placeholder="Full name"><input id="mBlood" placeholder="Blood group (e.g. B+)"></div>
+  <div class="med"><input id="mAllergy" placeholder="Allergies"><input id="mCond" placeholder="Medical conditions"></div>
+  <input id="mMeds" placeholder="Regular medicines">
+  <div class="btns"><button class="blue" id="medSave">💾 Save</button><span class="lead" id="medOk" style="align-self:center;margin:0"></span></div>
+</section>
+
+<section id="kit">
+  <h2>🧰 Home First-Aid Kit Checklist</h2><p class="lead">Tick items you already have.</p>
+  <div class="kit" id="kitList"></div>
+</section>
+</main>
+
+<footer>⚠️ LifeLine gives general first-aid information based on commonly taught practice. It is not a substitute for professional medical care or a certified first-aid course. In any emergency, call 112 first.</footer>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const GUIDES = [
+ {id:'cpr',i:'❤️',t:'CPR (Adult)',tag:'Critical',s:'Not responding and not breathing normally',
+  steps:['Check the scene is safe. Tap their shoulders and shout "Are you okay?"','If there is no response and no normal breathing (or only gasping), call 112 / 108, or send someone to call and bring an AED.','Lay them on their back on a firm surface. Kneel beside the chest.','Place the heel of one hand on the centre of the chest, the other hand on top, fingers interlaced.','Push hard and fast: about 5 cm deep, 100–120 times a minute. Let the chest rise fully between pushes.','Keep going without stopping until help arrives, an AED is ready, or the person starts to move or breathe normally.','If an AED arrives, switch it on and follow its voice instructions.'],
+  donts:['Do not stop to keep checking for a pulse.','Do not lean on the chest between pushes.','Do not give up early. Swap with another person every 2 minutes if possible.']},
+ {id:'choke',i:'😮',t:'Choking (Adult)',tag:'Critical',s:'Cannot speak, cough or breathe',
+  steps:['Ask "Are you choking?" If they can cough or speak, encourage them to keep coughing.','If they cannot breathe, cough or speak, lean them forward and give up to 5 firm back blows between the shoulder blades.','Then give up to 5 abdominal thrusts: stand behind them, fist just above the belly button, pull sharply inward and upward.','Alternate 5 back blows and 5 thrusts until the object comes out.','If they become unresponsive, call 112 and start CPR.'],
+  donts:['Do not hit the back if they can still cough.','Do not put fingers blindly in the mouth.','Infants need a different technique. Learn it in a first-aid course.']},
+ {id:'bleed',i:'🩸',t:'Severe Bleeding',tag:'Critical',s:'Blood that spurts or will not stop',
+  steps:['Call 112 if bleeding is heavy or does not stop.','Use gloves or a clean plastic bag on your hand if you can.','Press firmly and directly on the wound with a clean cloth or gauze.','If blood soaks through, add more cloth on top. Do not remove the first layer.','Lay the person down and raise the injured limb if you do not suspect a fracture.','Bandage firmly. Keep them warm and watch for shock: pale, cold, clammy skin, fast pulse.'],
+  donts:['Do not remove objects stuck deep in the wound.','Do not keep lifting the cloth to look.','Do not give food or drink.']},
+ {id:'burn',i:'🔥',t:'Burns',tag:'Urgent',s:'Heat, fire, scalds, chemicals',
+  steps:['Move the person away from the heat source. Put out flames: stop, drop and roll.','Cool the burn under cool (not ice-cold) running water for 20 minutes.','Gently remove rings, watches and clothing near the burn unless stuck to the skin.','Cover loosely with cling film or a clean non-fluffy cloth.','Get medical help for large or deep burns, burns on the face, hands or genitals, chemical or electrical burns, and any burn on a child.'],
+  donts:['Do not apply ice, butter, toothpaste or oil.','Do not burst blisters.','Do not pull off clothing stuck to the burn.']},
+ {id:'heart',i:'🫀',t:'Heart Attack',tag:'Critical',s:'Chest pain, sweating, breathlessness',
+  steps:['Call 112 / 108 immediately. Signs: chest pressure or pain, pain spreading to arm, jaw or back, sweating, nausea, breathlessness.','Help them sit down and rest in a comfortable position, back supported, knees bent.','Loosen tight clothing. Stay with them and keep them calm.','If the emergency operator advises it and they are not allergic, give one adult aspirin to chew.','If they become unresponsive and stop breathing normally, start CPR.'],
+  donts:['Do not let them walk around or drive themselves.','Do not give food or drink.','Do not wait to see if it passes.']},
+ {id:'stroke',i:'🧠',t:'Stroke (FAST)',tag:'Critical',s:'Face droop, arm weakness, slurred speech',
+  steps:['Check FAST: Face drooping? Arm weak or numb? Speech slurred or confused? Time to call 112.','Note the exact time symptoms started. Doctors need this.','Call 112 / 108 and go to a hospital that treats stroke.','Keep them comfortable, lying down with head slightly raised. If unresponsive but breathing, place on their side.'],
+  donts:['Do not give food, drink or medicines.','Do not give aspirin. Some strokes are caused by bleeding.','Do not wait for symptoms to improve.']},
+ {id:'seizure',i:'⚡',t:'Seizure / Fits',tag:'Urgent',s:'Shaking, loss of awareness',
+  steps:['Note the time. Move hard or sharp objects away and cushion the head.','Loosen anything tight around the neck.','When the shaking stops, gently roll them onto their side.','Stay until they are fully alert and speak calmly.','Call 112 if it lasts over 5 minutes, repeats, is their first seizure, they are injured or pregnant, or breathing is difficult afterwards.'],
+  donts:['Do not hold them down.','Do not put anything in their mouth.','Do not give food or drink until fully alert.']},
+ {id:'snake',i:'🐍',t:'Snake Bite',tag:'Critical',s:'Needs hospital with anti-venom',
+  steps:['Move away from the snake. Keep the person calm and as still as possible.','Call 112 / 108 and get to a hospital with anti-snake venom quickly.','Keep the bitten limb still at or just below heart level. Remove rings and watches before swelling starts.','Cover the bite loosely with a clean cloth. Note the time of the bite.','Remember what the snake looked like, but do not try to catch or kill it.'],
+  donts:['Do not cut the bite, suck out venom or apply a tight tourniquet.','Do not apply ice, herbs or home remedies.','Do not delay going to hospital for traditional healers.']},
+ {id:'fracture',i:'🦴',t:'Fracture / Broken Bone',tag:'Urgent',s:'Pain, swelling, odd shape',
+  steps:['Keep the person still. Call 112 for neck, back, head, hip or thigh injuries, or heavy bleeding.','Do not move the injured part. Support it with padding.','Splint the limb as found using rolled cloth or newspaper, holding the joints above and below.','Apply a cold pack wrapped in cloth to reduce swelling.','Keep them warm and watch for shock.'],
+  donts:['Do not try to straighten the bone.','Do not move someone with a suspected spine injury unless in immediate danger.','Do not give food or drink, as surgery may be needed.']},
+ {id:'heat',i:'🌡️',t:'Heatstroke',tag:'Critical',s:'Very hot, confused, fainting',
+  steps:['Call 112. Heatstroke is an emergency: hot, flushed skin, confusion, fainting, very high temperature.','Move them to shade or a cool place and remove extra clothing.','Cool quickly: wet the skin with cool water and fan them. Put cold packs on neck, armpits and groin.','If fully alert, give small sips of cool water.','Keep cooling until help arrives.'],
+  donts:['Do not give drinks if they are confused or unconscious.','Do not give fever medicine.','Do not leave them alone.']},
+ {id:'road',i:'🚗',t:'Road Accident',tag:'Critical',s:'Help safely at the scene',
+  steps:['Keep yourself safe first. Park away, switch on hazard lights and watch for traffic.','Call 112 / 108 and give the exact location.','Do not move injured people unless there is fire or immediate danger.','Check responsiveness and breathing. Start CPR if needed. Press on heavy bleeding with a clean cloth.','If a rider wears a helmet, leave it on unless it blocks breathing.','Stay with them until help arrives.'],
+  donts:['Do not give water or food.','Do not twist or pull the neck or back.','Good Samaritan protection: Indian law shields people who help accident victims in good faith, so do not be afraid to help.']}
+];
+const KIT = ['Sterile gauze & bandages','Adhesive plasters','Antiseptic solution','Disposable gloves','Scissors & tweezers','Digital thermometer','Torch with spare batteries','ORS packets','Pain/fever medicine (as advised)','Personal regular medicines','Emergency numbers list','Triangular bandage / sling'];
+let S = {contacts:[{n:'',p:''},{n:'',p:''},{n:'',p:''}], med:{}, kit:{}};
+try { Object.assign(S, JSON.parse(localStorage.getItem('lifeline_v1')) || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem('lifeline_v1', JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- guides ---------- */
+function renderGuides() {
+  const q = $('gSearch').value.toLowerCase().trim();
+  const list = GUIDES.filter(g => !q || (g.t + g.s).toLowerCase().includes(q));
+  $('guideList').innerHTML = list.length ? list.map(g => `<button class="g" data-id="${g.id}"><div class="i">${g.i}</div><b>${g.t}</b><small>${g.s}</small><br><span class="tag t-${g.tag}">${g.tag}</span></button>`).join('')
+    : '<p class="lead">No guide found. When in doubt, call 112.</p>';
+}
+$('gSearch').addEventListener('input', renderGuides);
+$('guideList').addEventListener('click', e => { const b = e.target.closest('.g'); if (b) openGuide(b.dataset.id); });
+function openGuide(id) {
+  const g = GUIDES.find(x => x.id === id);
+  $('sheet').innerHTML = `<h3>${g.i} ${g.t}</h3><span class="tag t-${g.tag}">${g.tag}</span>
+    <div class="btns"><a class="num" href="tel:112" style="padding:10px 16px;background:linear-gradient(135deg,var(--red),var(--red2))"><b style="font-size:1rem;display:inline">📞 Call 112</b></a>${id === 'cpr' ? '<button class="gray" id="goCpr">❤️ Open CPR beat</button>' : ''}</div>
+    <ol>${g.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <div class="dont"><h4>⛔ Do NOT</h4><ul>${g.donts.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
+    <div class="warn">General guidance only. Always call emergency services and seek professional medical help.</div>
+    <div class="btns"><button class="gray" id="closeM">Close</button></div>`;
+  $('modal').classList.add('on');
+  $('closeM').onclick = closeModal;
+  if ($('goCpr')) $('goCpr').onclick = () => { closeModal(); $('cpr').scrollIntoView(); };
+}
+function closeModal() { $('modal').classList.remove('on'); }
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ---------- contacts, medical id ---------- */
+function renderContacts() {
+  $('contacts').innerHTML = S.contacts.map((c, i) => `<div class="contact"><input data-i="${i}" data-k="n" placeholder="Name ${i + 1}" value="${esc(c.n)}"><input data-i="${i}" data-k="p" type="tel" placeholder="Phone number" value="${esc(c.p)}"></div>`).join('');
+  const ok = S.contacts.filter(c => c.p.trim());
+  $('contactBtns').innerHTML = ok.map(c => `<a class="num" href="tel:${esc(c.p.replace(/[^\d+]/g, ''))}" style="padding:10px 14px;border-radius:10px"><b style="font-size:.95rem">📞 ${esc(c.n || c.p)}</b></a>`).join('');
+}
+$('contacts').addEventListener('input', e => {
+  const t = e.target; if (!t.dataset.k) return;
+  S.contacts[t.dataset.i][t.dataset.k] = t.value; save();
+});
+$('contacts').addEventListener('change', renderContacts);
+const MED = {mName:'name', mBlood:'blood', mAllergy:'allergy', mCond:'cond', mMeds:'meds'};
+Object.entries(MED).forEach(([id, k]) => $(id).value = S.med[k] || '');
+$('medSave').addEventListener('click', () => {
+  Object.entries(MED).forEach(([id, k]) => S.med[k] = $(id).value.trim());
+  save(); $('medOk').textContent = '✅ Saved on this device'; setTimeout(() => $('medOk').textContent = '', 2500);
+});
+const medText = () => {
+  const m = S.med, p = [];
+  if (m.name) p.push('Name: ' + m.name); if (m.blood) p.push('Blood group: ' + m.blood);
+  if (m.allergy) p.push('Allergies: ' + m.allergy); if (m.cond) p.push('Conditions: ' + m.cond); if (m.meds) p.push('Medicines: ' + m.meds);
+  return p.join('\n');
+};
+
+/* ---------- SOS ---------- */
+let loc = '';
+function buildMsg() {
+  let t = '🚨 EMERGENCY! I need help urgently.';
+  t += loc ? '\n📍 My location: ' + loc : '\n(Location unavailable – please call me.)';
+  if ($('incMed').checked && medText()) t += '\n\nMedical info:\n' + medText();
+  $('sosMsg').value = t;
+}
+$('incMed').addEventListener('change', () => { if ($('sosMsg').value) buildMsg(); });
+$('sosBtn').addEventListener('click', () => {
+  $('sosNote').textContent = '⏳ Getting your location…';
+  if (!navigator.geolocation) { $('sosNote').textContent = 'Location is not supported here. Message prepared without it.'; buildMsg(); return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    loc = `https://www.google.com/maps?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`;
+    $('sosNote').textContent = '✅ Location found (accuracy about ' + Math.round(p.coords.accuracy) + ' m). Now send the message. Call 112 too.';
+    buildMsg();
+  }, () => { $('sosNote').textContent = '⚠️ Could not get location (permission denied or unavailable). Message prepared without it.'; buildMsg(); },
+  {enableHighAccuracy: true, timeout: 10000});
+});
+const msg = () => { if (!$('sosMsg').value) buildMsg(); return $('sosMsg').value; };
+$('waBtn').addEventListener('click', () => window.open('https://wa.me/?text=' + encodeURIComponent(msg()), '_blank'));
+$('smsBtn').addEventListener('click', () => {
+  const nums = S.contacts.map(c => c.p.replace(/[^\d+]/g, '')).filter(Boolean).join(',');
+  location.href = `sms:${nums}?body=${encodeURIComponent(msg())}`;
+});
+$('copyBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(msg()); $('sosNote').textContent = '📋 Copied!'; }
+  catch (e) { $('sosMsg').select(); $('sosNote').textContent = 'Press copy on your keyboard.'; }
+});
+
+/* ---------- CPR metronome ---------- */
+let ac, timer = null, beats = 0;
+function beep() {
+  if (!$('snd').checked) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = 880; g.gain.setValueAtTime(.4, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .08);
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .09);
+  } catch (e) {}
+}
+function tick() {
+  beats++;
+  $('cnt').textContent = ((beats - 1) % 30) + 1;
+  $('cycle').textContent = 'Cycles completed: ' + Math.floor((beats - 1) / 30);
+  const h = $('heart'); h.classList.remove('p'); void h.offsetWidth; h.classList.add('p');
+  beep();
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+function startCpr() { stopCpr(); tick(); timer = setInterval(tick, 60000 / +$('bpm').value); $('cprBtn').textContent = '⏸ Pause'; }
+function stopCpr() { clearInterval(timer); timer = null; $('cprBtn').textContent = '▶ Start'; }
+$('cprBtn').addEventListener('click', () => timer ? stopCpr() : startCpr());
+$('cprReset').addEventListener('click', () => { stopCpr(); beats = 0; $('cnt').textContent = 0; $('cycle').textContent = 'Cycles completed: 0'; });
+$('bpm').addEventListener('input', () => { $('bpmv').textContent = $('bpm').value; if (timer) startCpr(); });
+
+/* ---------- kit ---------- */
+$('kitList').innerHTML = KIT.map((k, i) => `<label><input type="checkbox" data-i="${i}" ${S.kit[i] ? 'checked' : ''}><span>${k}</span></label>`).join('');
+$('kitList').addEventListener('change', e => { S.kit[e.target.dataset.i] = e.target.checked; save(); });
+
+renderGuides(); renderContacts();
+</script>
+</body>
+</html>
