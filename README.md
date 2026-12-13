@@ -56,3 +56,6 @@ LifeLine gives general first-aid information based on commonly taught practice. 
 
 ## 🔮 Ideas to extend
 Hindi and Telugu translations, nearby hospitals using saved addresses, child and infant guides, printable Medical ID card, installable PWA.
+
+## Link
+ https://andykthebest-cmyk.github.io/heilos-lifeline/
